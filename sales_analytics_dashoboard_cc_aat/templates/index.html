@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Analytics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            /* Your Specific Palette */
+            --bg-neutral: #F7F9FC;
+            --card-bg: #FFFFFF;
+            --primary-accent: #2563EB;
+            --secondary-accent: #60A5FA;
+            --pos-growth: #22C55E;
+            --neg-decline: #EF4444;
+            --text-primary: #1F2937;
+            --text-secondary: #6B7280;
+            --border-color: #E5E7EB;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-neutral);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Clean, Bordered Navbar */
+        .navbar {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-primary) !important;
+        }
+
+        /* Hero Section with subtle contrast */
+        .hero-section {
+            padding: 80px 0;
+            background: linear-gradient(180deg, #FFFFFF 0%, var(--bg-neutral) 100%);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .display-4 {
+            color: var(--text-primary);
+            letter-spacing: -1px;
+        }
+
+        /* Emerald/Success Button based on Primary Accent */
+        .btn-primary-custom {
+            background-color: var(--primary-accent);
+            color: #FFFFFF;
+            font-weight: 500;
+            padding: 10px 24px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: var(--secondary-accent);
+            color: #FFFFFF;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        /* Clean White Cards */
+        .category-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border-color: var(--secondary-accent);
+        }
+
+        .category-card img {
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-text {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Growth Indicator Pill (Example Animation/Metric style) */
+        .badge-growth {
+            background-color: rgba(34, 197, 94, 0.1);
+            color: var(--pos-growth);
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-accent);
+            text-decoration: none;
+        }
+
+        .navbar-brand {
+            text-decoration: none;
+        }
+
+        footer {
+            margin-top: 80px;
+            padding: 40px 0;
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="/index">Sales Analytics</a>
+
+        <div class="ms-auto d-flex gap-3">
+            <a href="{{ url_for('home') }}" class="nav-link">Home</a>
+            <a href="/upload" class="nav-link">Enter Sales</a>
+        </div>
+    </div>
+</nav>
+
+    <header class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3">Enterprise Insight Dashboard</h1>
+        <p class="lead text-secondary mx-auto" style="max-width: 700px;">
+            Advanced cloud architecture for real-time sales tracking and regional performance analytics.
+        </p>
+
+        <div class="mt-4 d-flex gap-3 justify-content-center">
+            <a href="/upload" class="btn btn-primary-custom">Enter Sales</a>
+        </div>
+    </div>
+</header>
+
+    <main class="container mt-5">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card category-card h-100">
+                    <img src="{{ url_for('static', filename='images/electronics.jpg') }}" alt="Electronics">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="card-title mb-0">Hardware & Tech</h5>
+                            <span class="badge-growth">+12%</span>
+                        </div>
+                        <p class="card-text">Monitor high-margin computing inventory and turnover across all branches.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card category-card h-100">
+                    <img src="{{ url_for('static', filename='images/clothing.jpg') }}" alt="Clothing">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="card-title mb-0">Lifestyle & Apparel</h5>
+                            <span class="badge-growth">+8%</span>
+                        </div>
+                        <p class="card-text">Detailed trend analysis for seasonal collections and regional fashion hubs.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card category-card h-100">
+                    <img src="{{ url_for('static', filename='images/analytics.jpg') }}" alt="Analytics">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="card-title mb-0">Regional Metrics</h5>
+                            <span class="badge-growth" style="color: var(--primary-accent); background: rgba(37,99,235,0.1)">Active</span>
+                        </div>
+                        <p class="card-text">Comprehensive performance breakdown across North, South, East, and West territories.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center">
+        <div class="container">
+            <p class="small opacity-75"> Semester 6 Cloud Computing &copy; 2026</p>
+        </div>
+    </footer>
+
+</body>
+</html>
